@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300" role="img" aria-label="Four Thousand Weeks by Oliver Burkeman — Reading Room cover">
+  <defs>
+    <linearGradient id="spine" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0.22"/><stop offset="0.18" stop-color="#000" stop-opacity="0.22"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <pattern id="wk-a" x="26" y="58" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="6.5" height="6.5" fill="#F3E9D6" fill-opacity="0.22"/></pattern>
+    <pattern id="wk-b" x="26" y="58" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="6.5" height="6.5" fill="#F3E9D6" fill-opacity="0.85"/></pattern>
+  </defs>
+  <rect width="200" height="300" fill="#2C5640"/>
+  <rect x="26" y="58" width="149" height="138" fill="url(#wk-a)"/>
+  <rect x="26" y="58" width="149" height="33" fill="url(#wk-b)"/>
+  <rect x="26" y="91" width="61" height="11" fill="url(#wk-b)"/>
+  <rect width="11" height="300" fill="url(#spine)"/>
+  <text x="17" y="26" font-family="Inter, system-ui, sans-serif" font-size="8.5" letter-spacing="1.5" fill="#F3E9D6" fill-opacity="0.82">OLIVER BURKEMAN</text>
+  <text font-family="Fraunces, Georgia, serif" font-size="22" fill="#F6EEDD"><tspan x="17" y="252">Four Thousand</tspan><tspan x="17" y="275">Weeks</tspan></text>
+</svg>

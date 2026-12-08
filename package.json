@@ -6,7 +6,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "pnpm -r --parallel dev",
-    "test": "pnpm -r --if-present test"
+    "test": "pnpm -r --if-present test",
+    "seed": "pnpm --filter api seed"
   },
   "keywords": [],
   "author": "",

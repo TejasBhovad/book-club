@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Room — design system specimen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+  :root{--paper:#F6F1E7;--surface:#FFFDF8;--raised:#EFE8DA;--field:#fff;--ink:#1C1A17;--ink2:#3A3530;--muted:#6B6358;--line:#E4DCCD;--track:#E4DBCA;--accent:#B4532A;--accent-text:#A24A24;--on-accent:#FFFDF8;--danger:#A8321F;--warning:#8A5A00;--fiction:#3F5E8C;--nonfiction:#3F6A46;--book:#2E5E7E;--grain:rgba(28,26,23,.035);--plank-top:#F3EADA;--plank:#DCCDB3;--plank-low:#CDBB9C;--shadow:0 1px 0 #E4DCCD,0 8px 24px -12px rgba(28,26,23,.18)}
+  .dark{--paper:#16130F;--surface:#1F1B16;--raised:#29241D;--field:#1A1713;--ink:#EDE6D9;--ink2:#D2C9BA;--muted:#A89E8F;--line:#332C24;--track:#332C23;--accent:#E07A4C;--accent-text:#E9946B;--on-accent:#16130F;--danger:#F08A7A;--warning:#E2B15C;--fiction:#A9C1E3;--nonfiction:#A7CFAE;--book:#8DB8D6;--grain:rgba(237,230,217,.03);--plank-top:#4A3F33;--plank:#2E271F;--plank-low:#221D17;--shadow:0 1px 0 #2C261F,0 10px 28px -12px rgba(0,0,0,.6)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper) radial-gradient(var(--grain) 1px,transparent 1px) 0 0/4px 4px;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+  .wrap{max-width:1200px;margin:0 auto;padding:56px 24px 96px}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .display{font-family:Fraunces,Georgia,serif}
+  .over{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  h1{margin:10px 0 0;font:300 56px/1 Fraunces,Georgia,serif;letter-spacing:-.025em}
+  h2{margin:72px 0 6px;font:400 28px/1.15 Fraunces,Georgia,serif;letter-spacing:-.015em}
+  .lead{margin:14px 0 0;max-width:560px;font-size:17px;line-height:1.55;color:var(--muted)}
+  .rule{border-top:1px solid var(--line);margin-top:20px;padding-top:24px}
+  .row{display:flex;flex-wrap:wrap;gap:16px}
+  .sw{width:132px}
+  .chip{height:64px;border-radius:10px;border:1px solid var(--line)}
+  .sw b{display:block;margin-top:8px;font-size:13px;font-weight:500}
+  .sw span{font-size:12px;color:var(--muted)}
+  table{border-collapse:collapse;width:100%}
+  td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+  td:first-child{width:200px;font-size:13px;color:var(--muted)}
+  .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));column-gap:32px;row-gap:56px}
+  .book{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+  .book .cv{padding:0 6px}
+  .book img{display:block;width:100%;border-radius:2px 4px 4px 2px;box-shadow:0 1px 1px rgba(0,0,0,.18),0 18px 24px -16px rgba(28,26,23,.55);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+  .book:hover img{transform:translateY(-2px)}
+  .plank{height:10px;margin:0 -16px;background:linear-gradient(180deg,var(--plank-top) 0,var(--plank-top) 2px,var(--plank) 2px,var(--plank-low) 10px);box-shadow:0 10px 14px -10px rgba(28,26,23,.35)}
+  .meta{margin-top:18px;padding:0 6px}
+  .cat{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+  .t{margin-top:6px;font:500 19px/1.25 Fraunces,Georgia,serif}
+  .a{margin-top:2px;font-size:14px;color:var(--muted)}
+  .prog{margin-top:14px;display:flex;align-items:center;gap:10px}
+  .bar{flex:1;height:2px;background:var(--track)}
+  .bar i{display:block;height:100%}
+  .small{font-size:13px;color:var(--muted)}
+  .tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+  .tab{height:44px;margin-bottom:-1px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font:500 15px Inter,sans-serif;display:flex;align-items:center;gap:8px}
+  .tab[aria-checked=true]{color:var(--ink);border-bottom-color:var(--ink)}
+  .tab span{font:400 12px 'JetBrains Mono',monospace;color:var(--muted)}
+  .btn{height:44px;padding:0 18px;border-radius:10px;font:500 14px Inter,sans-serif;border:0;display:inline-flex;align-items:center;gap:8px}
+  .primary{background:var(--accent);color:var(--on-accent)}
+  .neutral{background:var(--ink);color:var(--paper)}
+  .secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .disabled{background:#E9E1D2;color:#8A8174}
+  .dark .disabled{background:#2C261F;color:#7A7062}
+  .pin{height:36px;padding:0 12px 0 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--book) 35%,transparent);background:color-mix(in srgb,var(--book) 8%,transparent);color:var(--book);font:500 13px Inter,sans-serif;display:inline-flex;align-items:center;gap:6px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px;max-width:460px}
+  .note{border:1px solid var(--line);border-radius:12px;padding:6px 8px 14px 16px;margin-top:12px}
+  .note.on{background:color-mix(in srgb,var(--book) 8%,transparent);border-color:color-mix(in srgb,var(--book) 35%,transparent)}
+  .note p{margin:0;padding-right:8px}
+  .top{display:flex;justify-content:space-between;align-items:center;height:44px}
+  .time{color:var(--book);font:500 13px 'JetBrains Mono',monospace;display:flex;align-items:center;gap:6px;background:none;border:0;padding:0}
+  textarea{width:100%;height:96px;resize:none;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:15px/1.55 Inter,sans-serif}
+  .err{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--danger) 8%,transparent);color:var(--danger);font-size:14px}
+  .toggle{position:fixed;top:16px;right:16px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+  @media (max-width:640px){.wrap{padding:32px 16px 72px}h1{font-size:40px}}
+</style>
+</head>
+<body>
+<button class="toggle" type="button" onclick="document.documentElement.classList.toggle('dark')">Toggle lamp-lit (dark)</button>
+<div class="wrap">
+  <div class="over">Book Club Notes · design system</div>
+  <h1>Reading Room</h1>
+  <p class="lead">Warm, editorial and calm — a library reading room at golden hour. The covers carry the colour; everything else stays in paper, ink and hairlines.</p>
+
+  <h2>Colour</h2>
+  <div class="small">Core palette (switch theme with the button, top right)</div>
+  <div class="rule row">
+    <div class="sw"><div class="chip" style="background:var(--paper)"></div><b>Paper</b><span class="mono">#F6F1E7 · #16130F</span></div>
+    <div class="sw"><div class="chip" style="background:var(--surface)"></div><b>Surface</b><span class="mono">#FFFDF8 · #1F1B16</span></div>
+    <div class="sw"><div class="chip" style="background:var(--raised)"></div><b>Raised</b><span class="mono">#EFE8DA · #29241D</span></div>
+    <div class="sw"><div class="chip" style="background:var(--ink)"></div><b>Ink</b><span class="mono">#1C1A17 · #EDE6D9</span></div>
+    <div class="sw"><div class="chip" style="background:var(--muted)"></div><b>Muted</b><span class="mono">#6B6358 · #A89E8F</span></div>
+    <div class="sw"><div class="chip" style="background:var(--line)"></div><b>Hairline</b><span class="mono">#E4DCCD · #332C24</span></div>
+    <div class="sw"><div class="chip" style="background:var(--accent)"></div><b>Terracotta</b><span class="mono">#B4532A · #E07A4C</span></div>
+    <div class="sw"><div class="chip" style="background:var(--danger)"></div><b>Danger</b><span class="mono">#A8321F · #F08A7A</span></div>
+    <div class="sw"><div class="chip" style="background:var(--warning)"></div><b>Warning</b><span class="mono">#8A5A00 · #E2B15C</span></div>
+    <div class="sw"><div class="chip" style="background:var(--fiction)"></div><b>Fiction</b><span class="mono">#3F5E8C · #A9C1E3</span></div>
+    <div class="sw"><div class="chip" style="background:var(--nonfiction)"></div><b>Nonfiction</b><span class="mono">#3F6A46 · #A7CFAE</span></div>
+  </div>
+
+  <h2>Type</h2>
+  <div class="rule">
+    <table>
+      <tr><td>Display · Fraunces 56/300</td><td><span class="display" style="font-size:56px;font-weight:300;letter-spacing:-.025em;line-height:1">The shelf</span></td></tr>
+      <tr><td>Page heading · Fraunces 32/500</td><td><span class="display" style="font-size:32px;font-weight:500">Project Hail Mary</span></td></tr>
+      <tr><td>Section · Fraunces 22/500</td><td><span class="display" style="font-size:22px;font-weight:500">Notes</span></td></tr>
+      <tr><td>Book title · Fraunces 19/500</td><td><span class="display" style="font-size:19px;font-weight:500">Klara and the Sun</span></td></tr>
+      <tr><td>Lead · Inter 17</td><td><span style="font-size:17px;color:var(--muted)">Five books, five short intros. Watch, pause, and pin your thoughts to the moment.</span></td></tr>
+      <tr><td>Body · Inter 15/1.55</td><td>Rocky! The intro barely shows him and I still got goosebumps.</td></tr>
+      <tr><td>Overline · 11 caps</td><td><span class="cat" style="color:var(--fiction)">Fiction</span></td></tr>
+      <tr><td>Time · JetBrains Mono 13</td><td><span class="mono" style="font-size:13px">01:24 / 03:10 · 2,143 / 2,000</span></td></tr>
+    </table>
+  </div>
+
+  <h2>The shelf</h2>
+  <div class="small">Generated cover series on a plank — no cards, no borders.</div>
+  <div class="tabs" role="radiogroup" aria-label="Filter books by category" style="margin-top:24px">
+    <button class="tab" role="radio" aria-checked="true" type="button">All<span>5</span></button>
+    <button class="tab" role="radio" aria-checked="false" type="button">Fiction<span>3</span></button>
+    <button class="tab" role="radio" aria-checked="false" type="button">Nonfiction<span>2</span></button>
+  </div>
+  <div class="shelf" style="margin-top:48px">
+    <a class="book" href="#"><div class="cv"><img src="covers/project-hail-mary.svg" alt="Project Hail Mary cover"></div><div class="plank"></div><div class="meta"><div class="cat" style="color:var(--fiction)">Fiction</div><div class="t">Project Hail Mary</div><div class="a">Andy Weir</div><div class="prog"><div class="bar"><i style="width:44%;background:var(--book)"></i></div><span class="mono" style="font-size:12px">01:24</span></div><div class="small" style="margin-top:4px">4 notes</div></div></a>
+    <a class="book" href="#"><div class="cv"><img src="covers/atomic-habits.svg" alt="Atomic Habits cover"></div><div class="plank"></div><div class="meta"><div class="cat" style="color:var(--nonfiction)">Nonfiction</div><div class="t">Atomic Habits</div><div class="a">James Clear</div><div class="prog"><div class="bar"><i style="width:61%;background:#7E3426"></i></div><span class="mono" style="font-size:12px">02:05</span></div><div class="small" style="margin-top:4px">1 note</div></div></a>
+    <a class="book" href="#"><div class="cv"><img src="covers/klara-and-the-sun.svg" alt="Klara and the Sun cover"></div><div class="plank"></div><div class="meta"><div class="cat" style="color:var(--fiction)">Fiction</div><div class="t">Klara and the Sun</div><div class="a">Kazuo Ishiguro</div><div class="prog"><div class="bar"><i style="width:31%;background:#7A5313"></i></div><span class="mono" style="font-size:12px">00:52</span></div><div class="small" style="margin-top:4px">2 notes</div></div></a>
+    <a class="book" href="#"><div class="cv"><img src="covers/four-thousand-weeks.svg" alt="Four Thousand Weeks cover"></div><div class="plank"></div><div class="meta"><div class="cat" style="color:var(--nonfiction)">Nonfiction</div><div class="t">Four Thousand Weeks</div><div class="a">Oliver Burkeman</div><div class="bar" style="margin-top:14px"></div><div class="small" style="margin-top:4px">Not started</div></div></a>
+    <a class="book" href="#"><div class="cv"><img src="covers/piranesi.svg" alt="Piranesi cover"></div><div class="plank"></div><div class="meta"><div class="cat" style="color:var(--fiction)">Fiction</div><div class="t">Piranesi</div><div class="a">Susanna Clarke</div><div class="bar" style="margin-top:14px"></div><div class="small" style="margin-top:4px">Not started</div></div></a>
+  </div>
+
+  <h2>Controls</h2>
+  <div class="rule row" style="align-items:center">
+    <button class="btn primary" type="button">Save note</button>
+    <button class="btn neutral" type="button">Try again</button>
+    <button class="btn secondary" type="button"><span style="color:var(--accent)">✦</span> Summarise</button>
+    <button class="btn disabled" type="button" disabled>Save note</button>
+    <button class="pin" type="button" aria-pressed="true">Pin to <span class="mono">01:24</span></button>
+    <span class="mono" style="font-size:12px;color:var(--warning)">1,846 / 2,000</span>
+    <span class="mono" style="font-size:12px;color:var(--danger)">2,143 / 2,000</span>
+  </div>
+
+  <h2>Notes</h2>
+  <div class="rule">
+    <div class="panel">
+      <label for="n" class="small">New note</label>
+      <textarea id="n" placeholder="What stood out?"></textarea>
+      <div class="err">Note can't exceed 2000 characters (you have 2143). <u>Retry</u></div>
+      <div class="note"><div class="top"><button class="time" type="button">▶ 00:38</button><span class="small">3 days ago</span></div><p>The amnesia opening works so well on video too — you're as lost as he is.</p></div>
+      <div class="note on"><div class="top"><button class="time" type="button">▶ 01:24</button><span class="small">Yesterday</span></div><p>Rocky! The intro barely shows him and I still got goosebumps.</p></div>
+      <div class="note"><div class="top"><span class="small" style="font-size:12px;font-weight:500">Unpinned</span><span class="small">2 min ago</span></div><p>Bringing star-shaped biscuits to the meeting.</p></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,201 @@
+/* Reading Room — Book Club Notes
+   Tailwind CSS 4 theme with shadcn/ui variable names.
+   Light = paper by daylight. Dark (.dark on <html>) = lamp-lit. */
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Core */
+  --paper: #F6F1E7;
+  --surface: #FFFDF8;
+  --raised: #EFE8DA;
+  --field: #FFFFFF;
+  --ink: #1C1A17;
+  --ink-2: #3A3530;
+  --muted-ink: #6B6358;
+  --hairline: #E4DCCD;
+  --track: #E4DBCA;
+  --accent-clay: #B4532A;
+  --accent-text: #A24A24;
+  --on-accent: #FFFDF8;
+  --danger: #A8321F;
+  --warning: #8A5A00;
+  --fiction: #3F5E8C;
+  --nonfiction: #3F6A46;
+  --disabled-bg: #E9E1D2;
+  --disabled-fg: #8A8174;
+  --scrim: rgba(28, 26, 23, 0.38);
+  --grain: rgba(28, 26, 23, 0.035);
+  --plank-top: #F3EADA;
+  --plank: #DCCDB3;
+  --plank-low: #CDBB9C;
+  --paper-shadow: 0 1px 0 #E4DCCD, 0 8px 24px -12px rgba(28, 26, 23, 0.18);
+
+  /* Current book (set per Book page) */
+  --book: #2E5E7E;
+  --book-light: #8DB8D6;
+
+  /* shadcn/ui contract */
+  --radius: 10px;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent-clay);
+  --primary-foreground: var(--on-accent);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
+  --muted: var(--raised);
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--raised);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--hairline);
+  --input: var(--hairline);
+  --ring: var(--accent-clay);
+}
+
+.dark {
+  --paper: #16130F;
+  --surface: #1F1B16;
+  --raised: #29241D;
+  --field: #1A1713;
+  --ink: #EDE6D9;
+  --ink-2: #D2C9BA;
+  --muted-ink: #A89E8F;
+  --hairline: #332C24;
+  --track: #332C23;
+  --accent-clay: #E07A4C;
+  --accent-text: #E9946B;
+  --on-accent: #16130F;
+  --danger: #F08A7A;
+  --warning: #E2B15C;
+  --fiction: #A9C1E3;
+  --nonfiction: #A7CFAE;
+  --disabled-bg: #2C261F;
+  --disabled-fg: #7A7062;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --grain: rgba(237, 230, 217, 0.03);
+  --plank-top: #4A3F33;
+  --plank: #2E271F;
+  --plank-low: #221D17;
+  --paper-shadow: 0 1px 0 #2C261F, 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  /* Colours → bg-*, text-*, border-* utilities */
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted-ink: var(--muted-ink);
+  --color-hairline: var(--hairline);
+  --color-track: var(--track);
+  --color-clay: var(--accent-clay);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-fiction: var(--fiction);
+  --color-nonfiction: var(--nonfiction);
+  --color-disabled: var(--disabled-bg);
+  --color-disabled-foreground: var(--disabled-fg);
+  --color-book: var(--book);
+  --color-book-light: var(--book-light);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Type */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-field: 10px;
+  --radius-note: 12px;
+  --radius-card: 14px;
+
+  /* Shadows */
+  --shadow-paper: var(--paper-shadow);
+  --shadow-cover: 0 1px 1px rgba(0, 0, 0, 0.18), 0 18px 24px -16px rgba(28, 26, 23, 0.55);
+  --shadow-sheet: -24px 0 48px -24px rgba(0, 0, 0, 0.35);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-marker-pop: marker-pop 120ms var(--ease-out-soft);
+  --animate-note-in: note-in 1s ease-out;
+}
+
+@keyframes marker-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes note-in {
+  from { background-color: color-mix(in srgb, var(--book) 14%, transparent); }
+  to { background-color: transparent; }
+}
+
+@utility bg-grain {
+  background-image: radial-gradient(var(--grain) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+@utility shelf-plank {
+  height: 10px;
+  background-image: linear-gradient(180deg, var(--plank-top) 0, var(--plank-top) 2px, var(--plank) 2px, var(--plank-low) 10px);
+  box-shadow: 0 10px 14px -10px rgba(28, 26, 23, 0.35);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  body {
+    @apply bg-grain;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}

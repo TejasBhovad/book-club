@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300" role="img" aria-label="Piranesi by Susanna Clarke — Reading Room cover">
+  <defs><linearGradient id="spine" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0.22"/><stop offset="0.18" stop-color="#000" stop-opacity="0.22"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <rect width="200" height="300" fill="#463A63"/>
+  <g fill="none" stroke="#F3E9D6" stroke-width="1.2">
+    <path d="M24 164V114a15 15 0 0 1 30 0v50M62 164V114a15 15 0 0 1 30 0v50M100 164V114a15 15 0 0 1 30 0v50M138 164V114a15 15 0 0 1 30 0v50" stroke-opacity="0.55"/>
+    <path d="M38 96V76a8 8 0 0 1 16 0v20M92 96V76a8 8 0 0 1 16 0v20M146 96V76a8 8 0 0 1 16 0v20" stroke-opacity="0.3"/>
+    <path d="M16 164H184" stroke-opacity="0.55"/>
+    <path d="M16 178c8-4 16-4 24 0s16 4 24 0 16-4 24 0 16 4 24 0 16-4 24 0 16 4 24 0 16-4 24 0" stroke-opacity="0.35"/>
+    <path d="M16 190c8-4 16-4 24 0s16 4 24 0 16-4 24 0 16 4 24 0 16-4 24 0 16 4 24 0 16-4 24 0" stroke-opacity="0.18"/>
+  </g>
+  <rect width="11" height="300" fill="url(#spine)"/>
+  <text x="17" y="26" font-family="Inter, system-ui, sans-serif" font-size="8.5" letter-spacing="1.5" fill="#F3E9D6" fill-opacity="0.82">SUSANNA CLARKE</text>
+  <text x="17" y="275" font-family="Fraunces, Georgia, serif" font-size="22" fill="#F6EEDD">Piranesi</text>
+</svg>

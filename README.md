@@ -2,7 +2,7 @@
 
 A small web app for a fictional book club: browse five books, watch each one's intro video, keep notes pinned to moments in it, and get an AI digest of your notes for club night.
 
-**Live demo:** _add your Render URL here_
+**Live demo:** <https://book-club-f36r.onrender.com>
 
 | Layer | Stack |
 | --- | --- |
@@ -64,20 +64,6 @@ The tests run against an in-memory MongoDB, so they need no database or network.
 
 Type-check and lint: `pnpm --filter api typecheck`, `pnpm --filter web lint`, `pnpm --filter web build`.
 
-## Deploy (Render + MongoDB Atlas, free tiers)
-
-The production image (`Dockerfile`, default target `app`) runs the API and serves the built web app from the same origin, so there's one URL and no CORS.
-
-1. **MongoDB Atlas:** create a free M0 cluster. Under *Database Access*, add a user. Under *Network Access*, allow `0.0.0.0/0` (Render's free tier has no fixed IP). Copy the `mongodb+srv://…` connection string and add a database name, e.g. `…mongodb.net/bookclub`.
-2. **Push this repo to GitHub.**
-3. **Render:** *New → Blueprint*, then pick the repo. `render.yaml` creates one free Docker web service. Fill in:
-   - `MONGODB_URI`: the Atlas string
-   - `OPENROUTER_API_KEY`: your OpenRouter key
-   - `APP_URL`: the service's URL, e.g. `https://book-club-notes.onrender.com`
-4. Wait for the first deploy (a few minutes), then open the URL. `/api/health` should return `{"ok":true,"db":"up"}`.
-
-Render's free services sleep after about 15 minutes idle. The first visit after that takes 30–60 s, and the app shows a "waking the server" state meanwhile.
-
 ## How it works
 
 - **Notes:** `GET/POST /api/books/:id/notes`, `PATCH/DELETE /api/books/:id/notes/:noteId`. A note can be pinned to the current video time; clicking it seeks the video. If a save fails, the typed text stays in the box, and drafts survive a reload.
@@ -90,7 +76,7 @@ Render's free services sleep after about 15 minutes idle. The first visit after 
 - **One demo reader, no sign-in**, as the brief asks. Everyone who opens the deployed app shares the same notes and the same 10 summaries a day.
 - **Free AI models.** OpenRouter's free models are sometimes rate-limited or slow, so the server falls back through several. A summary can only be as rich as the notes: three short notes make a short digest.
 - **Same sample video** for every book, as the brief asks. It's hosted by MDN, not by this app.
-- **Render free tier** cold starts (see above).
+- **Render free tier** sleeps after about 15 minutes idle. The first visit after that takes 30–60 s, and the app shows a "waking the server" state meanwhile.
 - There are no end-to-end browser tests; the API has automated tests, and the UI was checked by hand at desktop and phone widths in light and dark themes.
 
 ## AI usage

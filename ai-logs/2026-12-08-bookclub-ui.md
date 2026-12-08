@@ -61,6 +61,10 @@ Pages:
 - `pnpm --filter api test`: 15 tests passed, including summary limit, upstream failure with a refund, a streamed summary, a cached replay, and a `text/plain` beacon.
 - In the browser: shelf loaded five generated covers; fiction filter left three books at `?category=fiction`; opening Project Hail Mary showed the video (`00:05`) and the notes panel; a pinned note saved and came back as `▶ 00:00`; an empty save showed "Note can't be empty"; the shelf then read "1 note". Light theme showed paper, Fraunces, and the ink underline.
 
+## README
+
+Live demo is https://book-club-f36r.onrender.com. The Render deploy steps are gone from the README. The free-tier sleep note stays under known limitations.
+
 ## Left as-is
 
 - Playback controls are words (Play, Mute, Full) on the cream scrim rather than a second icon set.

@@ -4,7 +4,7 @@ import { ApiClientError, streamSummary } from "@/lib/api";
 import { InkStar, RestingArt, ShelfGapArt, SummaryLoaderArt, EmptyNotesArt } from "./Art";
 import { useMedia } from "./media";
 import { ThinkingLine } from "./ThinkingLine";
-import { useToast } from "./Toasts";
+import { useToast } from "./toast";
 
 type Status = Extract<SummaryEvent, { event: "status" }>["data"];
 type Done = Extract<SummaryEvent, { event: "done" }>["data"];

@@ -21,6 +21,8 @@ const schema = z.object({
     .default("nvidia/nemotron-3-ultra-550b-a55b:free,nvidia/nemotron-3.5-super-vl:free,google/gemma-4-31b-it:free,openrouter/free"),
   /** Sent to OpenRouter as HTTP-Referer so requests show up under this app in its dashboard. */
   APP_URL: z.string().default("http://localhost:5173"),
+  /** Folder with the built web app. In production the API serves it; defaults to apps/web/dist. */
+  WEB_DIST: z.string().optional(),
   AI_DAILY_LIMIT: z.coerce.number().int().positive().default(10),
 });
 

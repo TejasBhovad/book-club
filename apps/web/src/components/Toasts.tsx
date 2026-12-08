@@ -1,15 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-
-type ToastInput = {
-  message: string;
-  action?: { label: string; onClick: () => void };
-};
-
-const ToastContext = createContext<(toast: ToastInput) => void>(() => {});
-
-export function useToast() {
-  return useContext(ToastContext);
-}
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { ToastContext, type ToastInput } from "./toast";
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastInput | null>(null);

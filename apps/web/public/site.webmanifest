@@ -1,0 +1,13 @@
+{
+  "name": "Book Club Notes",
+  "short_name": "Book Club",
+  "description": "Watch each book's intro, pin notes to moments in it, and get an AI digest for club night.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F1E7",
+  "theme_color": "#F6F1E7",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -25,7 +25,7 @@ export function LibraryPage() {
   const [slow, setSlow] = useState(false);
 
   useEffect(() => {
-    document.title = "The shelf · Book Club Notes";
+    document.title = "Book Club Notes · Your shelf";
   }, []);
 
   useEffect(() => {

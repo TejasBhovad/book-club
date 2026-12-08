@@ -168,6 +168,23 @@ At the end of the turn the agent pointed out that this transcript contained the 
 
 ---
 
+## Turn 6
+
+### User
+
+> Tell me whether I need to set up Docker Compose as the assignment asks. Also tell me how to deploy to production so people can see this, and whether anything else is pending for me to do. Also update the favicons and the title, please.
+
+### Assistant
+
+- Checked the brief: Docker is an optional +5 ("one `docker compose up` runs the app, the API and the database"), as is a live URL (+5).
+- Added a multi-stage `Dockerfile` (targets `api`, `web` with nginx, and `app` for single-service hosts), `deploy/nginx.conf` (with SSE buffering off for the summary), `docker-compose.yml` (web on :8080, api, mongo with a volume and health check), `.dockerignore` and a Render blueprint `render.yaml`.
+- In production the API now serves the built web app with an SPA fallback, a content security policy that allows Google Fonts and the external sample video, and `trust proxy` for rate limiting behind Render.
+- Docker isn't installed on this machine, so the compose stack wasn't run; production mode was checked by running the API with `NODE_ENV=production` and loading the app from it.
+- New favicon (an open book with a bookmark, in the app's clay colour, with a dark-mode variant), `.ico` and touch icons, a web manifest, theme colours, description and social tags. Tab titles: "Book Club Notes · Your shelf", "Sapiens · Book Club Notes", "Page not found · Book Club Notes".
+- Fixed the last two lint errors (hooks exported from component files) and wrote the root README: setup, Docker, tests, deploy, limitations and the AI mistake.
+
+---
+
 ## What the AI got wrong (for the README)
 
 - It assumed the free model list from the planning notes still worked. Gemma was rate-limited and the Nemotron "lightning" models returned empty content until reasoning was switched off. The fix was checking live with real requests rather than trusting the notes.

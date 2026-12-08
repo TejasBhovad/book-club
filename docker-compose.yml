@@ -1,0 +1,40 @@
+# docker compose up --build  →  open http://localhost:8080
+# The AI summary needs a key: put OPENROUTER_API_KEY=... in a .env file next to this one (optional).
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      target: api
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/bookclub
+      APP_URL: http://localhost:8080
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      AI_DAILY_LIMIT: ${AI_DAILY_LIMIT:-10}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      target: web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  mongo-data:

@@ -6,7 +6,7 @@ import { EmptyNotesArt, SparkIcon } from "./Art";
 import { NoteCard } from "./NoteCard";
 import { NoteComposer } from "./NoteComposer";
 import { SortToggle } from "./SortToggle";
-import { useToast } from "./Toasts";
+import { useToast } from "./toast";
 
 export function NotesPanel({
   bookId,

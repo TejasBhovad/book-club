@@ -1,0 +1,18 @@
+# Render blueprint: one web service that runs the API and serves the built app.
+# Render → New → Blueprint → pick this repo, then fill in the two secrets it asks for.
+services:
+  - type: web
+    name: book-club-notes
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: AI_DAILY_LIMIT
+        value: "10"

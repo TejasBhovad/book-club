@@ -33,11 +33,7 @@ export default function App() {
           <Route path="/books/:bookId" element={<BookPage />} />
           <Route
             path="*"
-            element={
-              <main id="main" tabIndex={-1} className="outline-none">
-                <ErrorState title="This page isn't on the shelf" message="The address doesn't match a book or the library." />
-              </main>
-            }
+            element={<NotFoundPage />}
           />
         </Routes>
         <footer className="mx-auto mt-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-2 border-t border-hairline px-4 py-6 text-[12px] text-muted-ink sm:px-6">
@@ -46,5 +42,16 @@ export default function App() {
         </footer>
       </div>
     </ToastProvider>
+  );
+}
+
+function NotFoundPage() {
+  useEffect(() => {
+    document.title = "Page not found · Book Club Notes";
+  }, []);
+  return (
+    <main id="main" tabIndex={-1} className="outline-none">
+      <ErrorState title="This page isn't on the shelf" message="The address doesn't match a book or the library." />
+    </main>
   );
 }

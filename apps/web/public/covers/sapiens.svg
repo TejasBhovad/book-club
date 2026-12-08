@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300" role="img" aria-label="Sapiens by Yuval Noah Harari — Reading Room cover">
+  <defs><linearGradient id="spine" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0.22"/><stop offset="0.18" stop-color="#000" stop-opacity="0.22"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <rect width="200" height="300" fill="#5C4033"/>
+  <g fill="none" stroke="#F3E9D6" stroke-width="1.4">
+    <path d="M46 168H154" stroke-opacity="0.45"/>
+    <circle cx="62" cy="168" r="3.5" fill="#F3E9D6" fill-opacity="0.35" stroke="none"/>
+    <circle cx="100" cy="168" r="3.5" fill="#F3E9D6" fill-opacity="0.55" stroke="none"/>
+    <circle cx="138" cy="168" r="3.5" fill="#F3E9D6" fill-opacity="0.9" stroke="none"/>
+    <path d="M100 168V132" stroke-opacity="0.4"/>
+    <path d="M100 132H78" stroke-opacity="0.3"/>
+    <path d="M100 132H124" stroke-opacity="0.3"/>
+  </g>
+  <rect width="11" height="300" fill="url(#spine)"/>
+  <text x="17" y="26" font-family="Inter, system-ui, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#F3E9D6" fill-opacity="0.82">YUVAL NOAH HARARI</text>
+  <text x="17" y="268" font-family="Fraunces, Georgia, serif" font-size="26" fill="#F6EEDD">Sapiens</text>
+</svg>

@@ -1,19 +1,24 @@
-import { Router } from "express";
 import {
+  bookDetailSchema,
+  booksListSchema,
   createNoteInput,
+  healthSchema,
   listBooksQuery,
   listNotesQuery,
   playbackInput,
   updateNoteInput,
   type ListBooksQuery,
 } from "@bookclub/shared";
+import express, { type NextFunction, type Request, type Response, Router } from "express";
 import mongoose from "mongoose";
 import { AppError } from "../errors.js";
+import { sendParsed } from "../http.js";
 import { validate } from "../middleware/validate.js";
 import { Book, Note, Playback } from "../models/index.js";
-import { toBook, toPlayback } from "../serializers.js";
+import { toBookDetail } from "../serializers.js";
 import { createNote, deleteNote, listNotes, updateNote } from "./notes.js";
 import { savePlayback } from "./playback.js";
+import { streamSummary } from "./summary.js";
 
 export const apiRouter = Router();
 
@@ -26,13 +31,13 @@ apiRouter.get("/health", async (_req, res) => {
       db = "down";
     }
   }
-  res.status(db === "up" ? 200 : 503).json({ ok: db === "up", db });
+  sendParsed(res, db === "up" ? 200 : 503, healthSchema, { ok: db === "up", db });
 });
 
 apiRouter.get("/books", validate(listBooksQuery, "query"), async (req, res) => {
   const { category } = res.locals.query as ListBooksQuery;
   const books = await Book.find(category ? { category } : {}).sort({ order: 1 });
-  res.json({ books: books.map(toBook) });
+  sendParsed(res, 200, booksListSchema, { books: await withReaderState(req, books) });
 });
 
 apiRouter.param("bookId", async (req, _res, next, bookId) => {
@@ -47,16 +52,8 @@ apiRouter.param("bookId", async (req, _res, next, bookId) => {
 });
 
 apiRouter.get("/books/:bookId", async (req, res) => {
-  const bookId = req.book!._id;
-  const [noteCount, playback] = await Promise.all([
-    Note.countDocuments({ readerId: req.readerId, bookId }),
-    Playback.findOne({ readerId: req.readerId, bookId }),
-  ]);
-  res.json({
-    ...toBook(req.book!),
-    noteCount,
-    playback: playback ? toPlayback(playback) : null,
-  });
+  const [detail] = await withReaderState(req, [req.book!]);
+  sendParsed(res, 200, bookDetailSchema, detail);
 });
 
 apiRouter.get("/books/:bookId/notes", validate(listNotesQuery, "query"), listNotes);
@@ -65,4 +62,39 @@ apiRouter.patch("/books/:bookId/notes/:noteId", validate(updateNoteInput), updat
 apiRouter.delete("/books/:bookId/notes/:noteId", deleteNote);
 
 apiRouter.put("/books/:bookId/playback", validate(playbackInput), savePlayback);
-apiRouter.post("/books/:bookId/playback/beacon", validate(playbackInput), savePlayback);
+apiRouter.post(
+  "/books/:bookId/playback/beacon",
+  express.text({ type: "text/plain", limit: "16kb" }),
+  parseBeaconBody,
+  validate(playbackInput),
+  savePlayback,
+);
+
+apiRouter.post("/books/:bookId/summary", streamSummary);
+
+async function withReaderState(req: Request, books: NonNullable<Request["book"]>[]) {
+  const ids = books.map((book) => book._id);
+  const [counts, playbacks] = await Promise.all([
+    Note.aggregate<{ _id: string; count: number }>([
+      { $match: { readerId: req.readerId, bookId: { $in: ids } } },
+      { $group: { _id: "$bookId", count: { $sum: 1 } } },
+    ]),
+    Playback.find({ readerId: req.readerId, bookId: { $in: ids } }),
+  ]);
+  const countById = new Map(counts.map((row) => [String(row._id), row.count]));
+  const playbackById = new Map(playbacks.map((row) => [row.bookId, row]));
+  return books.map((book) => toBookDetail(book, countById.get(book._id) ?? 0, playbackById.get(book._id) ?? null));
+}
+
+function parseBeaconBody(req: Request, _res: Response, next: NextFunction) {
+  if (typeof req.body !== "string") {
+    next();
+    return;
+  }
+  try {
+    req.body = req.body.length > 0 ? JSON.parse(req.body) : {};
+    next();
+  } catch {
+    next(new AppError(400, "INVALID_JSON", "Request body is not valid JSON"));
+  }
+}

@@ -1,0 +1,489 @@
+/* Motion for the illustrations in components/Art.tsx. */
+/* Inside @layer components so Tailwind utilities (hidden, sm:grid, …) can still override these. */
+@layer components {
+
+/* Shared curves: "natural" = slow in, slow out; "settle" overshoots a touch, like something with weight. */
+:root {
+  --ease-natural: cubic-bezier(0.45, 0, 0.25, 1);
+  --ease-settle: cubic-bezier(0.34, 1.35, 0.5, 1);
+}
+
+.art-loader,
+.art-empty,
+.art-shelf,
+.art-rest,
+.art-pageturn { overflow: visible; }
+
+.art-loader *,
+.art-empty *,
+.art-shelf *,
+.art-rest *,
+.ink-star *,
+.art-pageturn * { transform-box: view-box; }
+
+/* Whole drawing breathes: a 2px float, never still, never busy. */
+.art-float { animation: art-float 4.8s var(--ease-natural) infinite; }
+@keyframes art-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Page turn: a small lift (anticipation), a curl through the middle, a soft landing, then it fades. */
+.art-turn { animation: art-turn 3.6s var(--ease-natural) infinite; }
+@keyframes art-turn {
+  0%, 8% { transform: scaleX(1) skewY(0deg); opacity: 1; fill: var(--raised); }
+  14% { transform: scaleX(0.95) skewY(-2deg); }
+  34% { transform: scaleX(0.35) skewY(7deg); fill: var(--track); }
+  50% { transform: scaleX(-0.2) skewY(5deg); }
+  66% { transform: scaleX(-1.03) skewY(-1deg); fill: var(--raised); }
+  72%, 84% { transform: scaleX(-1) skewY(0deg); opacity: 1; }
+  96%, 100% { transform: scaleX(-1) skewY(0deg); opacity: 0; }
+}
+
+/* Lines write themselves left to right, staggered like a hand moving down the page. */
+.art-write {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: art-write 3.6s var(--ease-natural) infinite;
+}
+.art-write-2 { animation-delay: 0.18s; }
+.art-write-3 { animation-delay: 0.36s; }
+.art-write-4 { animation-delay: 0.54s; }
+.art-write-5 { animation-delay: 1.3s; }
+.art-write-6 { animation-delay: 1.5s; }
+.art-write-7 { animation-delay: 1.7s; }
+@keyframes art-write {
+  0%, 4% { stroke-dashoffset: 1; opacity: 0; }
+  6% { opacity: 1; }
+  30% { stroke-dashoffset: 0; }
+  78% { stroke-dashoffset: 0; opacity: 1; }
+  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.art-dot {
+  transform-box: fill-box !important;
+  transform-origin: center;
+  animation: art-dot 3.6s var(--ease-settle) infinite;
+}
+.art-dot-1 { animation-delay: 1.2s; }
+.art-dot-2 { animation-delay: 1.4s; }
+.art-dot-3 { animation-delay: 1.6s; }
+@keyframes art-dot {
+  0% { transform: scale(0); opacity: 0; }
+  10% { transform: scale(1); opacity: 1; }
+  70% { transform: scale(1); opacity: 1; }
+  84%, 100% { transform: scale(0.6); opacity: 0; }
+}
+
+/* Sparks drift up on a slight curve and fade; each has its own tempo so they never sync up. */
+.art-spark { animation: art-spark 3.2s var(--ease-natural) infinite; }
+.art-spark-2 { animation-duration: 3.9s; animation-delay: 0.7s; }
+.art-spark-3 { animation-duration: 3.5s; animation-delay: 1.5s; }
+@keyframes art-spark {
+  0% { transform: translate(0, 8px) scale(0.2) rotate(0deg); opacity: 0; }
+  25% { transform: translate(1px, 2px) scale(1) rotate(30deg); opacity: 1; }
+  60% { transform: translate(-1.5px, -4px) scale(0.85) rotate(70deg); opacity: 0.85; }
+  100% { transform: translate(1px, -11px) scale(0.3) rotate(110deg); opacity: 0; }
+}
+
+/* Ribbon swings like a pendulum: a sine is just ease-in-out, alternating. */
+.art-ribbon { animation: art-ribbon 1.9s var(--ease-natural) infinite alternate; }
+@keyframes art-ribbon {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+/* Empty notes: pencil writes a wavy line with a slight hand wobble, lifts, glides back, sets down. */
+.art-pencil-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: art-pencil-line 4.4s linear infinite;
+}
+@keyframes art-pencil-line {
+  0%, 12% { stroke-dashoffset: 1; opacity: 1; }
+  58% { stroke-dashoffset: 0; opacity: 1; }
+  80% { stroke-dashoffset: 0; opacity: 1; }
+  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.art-pencil { animation: art-pencil 4.4s infinite; }
+@keyframes art-pencil {
+  0% { transform: translate(0, -5px) rotate(4deg); animation-timing-function: var(--ease-settle); }
+  12% { transform: translate(0, 0) rotate(0deg); animation-timing-function: linear; }
+  58% { transform: translate(28px, 0) rotate(0deg); animation-timing-function: var(--ease-natural); }
+  68% { transform: translate(30px, -7px) rotate(6deg); animation-timing-function: var(--ease-natural); }
+  92% { transform: translate(0, -7px) rotate(4deg); animation-timing-function: var(--ease-natural); }
+  100% { transform: translate(0, -5px) rotate(4deg); }
+}
+.art-pencil-wobble { animation: art-wobble 0.32s var(--ease-natural) infinite alternate; }
+@keyframes art-wobble {
+  from { transform: translateY(-0.8px); }
+  to { transform: translateY(0.8px); }
+}
+
+/* Error shelf: neighbour tips into the gap and settles with a little bounce; ghost breathes. */
+.art-lean { animation: art-lean 4.2s infinite; }
+@keyframes art-lean {
+  0%, 18% { transform: rotate(0deg); animation-timing-function: var(--ease-natural); }
+  38% { transform: rotate(11deg); animation-timing-function: ease-out; }
+  44% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
+  50%, 72% { transform: rotate(9.5deg); animation-timing-function: var(--ease-natural); }
+  90%, 100% { transform: rotate(0deg); }
+}
+.art-ghost { animation: art-ghost 4.2s var(--ease-natural) infinite; }
+@keyframes art-ghost {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.85; }
+}
+.art-q { animation: art-q 2.4s var(--ease-natural) infinite alternate; }
+@keyframes art-q {
+  from { transform: translateY(2px) rotate(-6deg); opacity: 0.45; }
+  to { transform: translateY(-2px) rotate(6deg); opacity: 1; }
+}
+
+.art-moon { animation: art-moon 3.4s var(--ease-natural) infinite alternate; }
+@keyframes art-moon {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+
+/* Ink star: rays swell one after another around the circle while the star turns slowly. */
+.ink-star {
+  display: inline-block;
+  vertical-align: -2px;
+  color: var(--accent-clay);
+  animation: ink-star-turn 6s linear infinite;
+}
+.ink-star-ray {
+  transform-origin: 12px 12px;
+  opacity: 0.3;
+  animation: ink-star-ray 1.1s var(--ease-natural) infinite;
+}
+@keyframes ink-star-ray {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.65); }
+  35% { opacity: 1; transform: scaleY(1.1); }
+}
+@keyframes ink-star-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* Summarise sparkle */
+.spark-icon { overflow: visible; }
+.spark-icon path { transform-box: fill-box; transform-origin: center; transition: transform 420ms var(--ease-settle), opacity 200ms ease-out; }
+.is-busy .spark-main { animation: ink-star-turn 1.2s linear infinite; }
+
+.ring-spinner { animation: ink-star-turn 0.9s linear infinite; }
+
+/* Summary bullets: each one rises in as it arrives. */
+.sum-bullet { animation: sum-bullet-in 420ms var(--ease-natural) both; }
+@keyframes sum-bullet-in {
+  from { opacity: 0; transform: translateY(6px); filter: blur(2px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.sum-skel {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--track) 0%, var(--raised) 50%, var(--track) 100%);
+  background-size: 200% 100%;
+  animation: sum-shimmer 1.8s var(--ease-natural) infinite;
+}
+@keyframes sum-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-float, .art-turn, .art-write, .art-dot, .art-spark, .art-ribbon, .art-pencil, .art-pencil-wobble, .art-pencil-line,
+  .art-lean, .art-ghost, .art-q, .art-moon, .ink-star, .ink-star-ray, .ring-spinner,
+  .sum-bullet, .sum-skel, .is-busy .spark-main {
+    animation: none !important;
+  }
+  .art-write, .art-pencil-line { stroke-dashoffset: 0; }
+  .art-turn { opacity: 0; }
+  .ink-star-ray { opacity: 0.8; }
+}
+
+/* ---------- Composer ---------- */
+.composer-field { transition: border-color 150ms ease-out, box-shadow 150ms ease-out; }
+.composer-field:focus-within:not(.is-error) {
+  border-color: color-mix(in srgb, var(--book) 55%, var(--hairline));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--book) 14%, transparent);
+}
+
+.pin-switch {
+  color: var(--muted-ink);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+.pin-switch:hover { color: var(--ink); background: var(--raised); }
+.pin-switch[data-on="true"] {
+  color: var(--book);
+  border-color: color-mix(in srgb, var(--book) 35%, transparent);
+  background: color-mix(in srgb, var(--book) 8%, transparent);
+}
+.dark .pin-switch[data-on="true"] { color: var(--book-light); }
+.pin-switch .pin-icon { transition: transform 200ms var(--ease-out-soft); transform: rotate(0deg); }
+.pin-switch[data-on="true"] .pin-icon { transform: rotate(-30deg) scale(1.08); }
+.pin-switch-track {
+  position: relative;
+  width: 28px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--track);
+  transition: background-color 180ms ease-out;
+}
+.pin-switch[data-on="true"] .pin-switch-track { background: var(--book); }
+.dark .pin-switch[data-on="true"] .pin-switch-track { background: var(--book-light); }
+.pin-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 200ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.pin-switch[data-on="true"] .pin-switch-knob { transform: translateX(10px); }
+
+.kbd {
+  display: inline-grid;
+  min-width: 18px;
+  height: 18px;
+  place-items: center;
+  margin: 0 1px;
+  padding: 0 4px;
+  border: 1px solid var(--hairline);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted-ink);
+  background: var(--surface);
+}
+
+.btn-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: ink-star-turn 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-switch-knob, .pin-switch .pin-icon { transition: none; }
+}
+
+/* ---------- Note cards ---------- */
+.note-card { transition: background-color 200ms ease-out, border-color 200ms ease-out; }
+.note-time {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 6px;
+  margin-left: -4px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--book);
+  background: color-mix(in srgb, var(--book) 9%, transparent);
+  transition: background-color 150ms ease-out, transform 80ms ease-out;
+}
+.dark .note-time { color: var(--book-light); background: color-mix(in srgb, var(--book-light) 12%, transparent); }
+.note-time:hover { background: color-mix(in srgb, var(--book) 16%, transparent); }
+.note-time:active { transform: scale(0.97); }
+.note-time.is-unpinned {
+  color: var(--muted-ink);
+  background: transparent;
+  border: 1px dashed var(--hairline);
+}
+.note-time.is-unpinned:hover { color: var(--ink); background: var(--raised); border-style: solid; }
+
+.menu-pop { animation: menu-pop 140ms var(--ease-out-soft); transform-origin: top right; }
+@keyframes menu-pop {
+  from { opacity: 0; transform: scale(0.96) translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Video player ---------- */
+.player-controls {
+  transition: opacity 220ms ease-out, transform 220ms var(--ease-out-soft);
+}
+.player.is-idle { cursor: none; }
+.player.is-idle .player-controls { opacity: 0; transform: translateY(6px); pointer-events: none; }
+.player.is-idle .player-toast { opacity: 0; }
+.player-toast { transition: opacity 200ms ease-out; animation: page-in 220ms ease-out; }
+
+.player-btn {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 10px;
+  color: #f6f1e7;
+  transition: background-color 150ms ease-out, transform 80ms ease-out;
+}
+.player-btn:hover { background: rgba(246, 241, 231, 0.12); }
+.player-btn:active { transform: scale(0.94); }
+.player-btn:focus-visible, .player-big:focus-visible, .scrub:focus-visible, .scrub-marker:focus-visible {
+  outline: 2px solid var(--book-light);
+  outline-offset: 2px;
+}
+
+.player-big {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border-radius: 999px;
+  color: #14110e;
+  background: rgba(246, 241, 231, 0.92);
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.6);
+  transition: transform 260ms cubic-bezier(0.34, 1.4, 0.5, 1), background-color 150ms ease-out, box-shadow 200ms ease-out;
+  animation: big-in 320ms cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.player-big:hover { transform: scale(1.07); background: #fff; box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.7); }
+.player-big:active { transform: scale(0.96); transition-duration: 90ms; }
+.player-big.is-replay { padding-left: 0; }
+@keyframes big-in {
+  from { opacity: 0; scale: 0.85; }
+  to { opacity: 1; scale: 1; }
+}
+.player-pill {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #f6f1e7;
+  color: #14110e;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.player-volume {
+  appearance: none;
+  width: 0;
+  height: 4px;
+  margin: 0;
+  border-radius: 999px;
+  opacity: 0;
+  cursor: pointer;
+  transition: width 200ms var(--ease-out-soft), opacity 150ms ease-out, margin 200ms var(--ease-out-soft);
+}
+.group\/vol:hover .player-volume,
+.player-volume:focus-visible { width: 64px; margin: 0 8px 0 2px; opacity: 1; }
+.player-volume::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; border-radius: 999px; background: #f6f1e7; }
+.player-volume::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 999px; background: #f6f1e7; }
+
+/* Scrubber */
+.scrub-rail {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(246, 241, 231, 0.22);
+  transform: translateY(-50%);
+  transition: height 150ms ease-out;
+}
+.scrub:hover .scrub-rail, .scrub.is-dragging .scrub-rail, .scrub:focus-visible .scrub-rail { height: 6px; }
+.scrub-buffer, .scrub-hover, .scrub-fill { position: absolute; inset-block: 0; left: 0; border-radius: inherit; }
+.scrub-buffer { background: rgba(246, 241, 231, 0.2); }
+.scrub-hover { background: rgba(246, 241, 231, 0.25); }
+.scrub-fill { background: var(--book-light); }
+.scrub-thumb {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #f6f1e7;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--book-light) 70%, transparent), 0 2px 6px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 150ms var(--ease-out-soft);
+  pointer-events: none;
+}
+.scrub:hover .scrub-thumb, .scrub.is-dragging .scrub-thumb, .scrub:focus-visible .scrub-thumb { transform: translate(-50%, -50%) scale(1); }
+.scrub-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(20, 17, 14, 0.92);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.scrub-marker {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+.scrub-marker-dot {
+  position: relative;
+  display: grid;
+  width: 10px;
+  height: 10px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent-clay);
+  box-shadow: 0 0 0 2px #f6f1e7;
+  animation: var(--animate-marker-pop);
+  transition: transform 150ms var(--ease-out-soft);
+}
+.dark .scrub-marker-dot { background: #e07a4c; }
+.scrub-marker:has(.scrub-marker-count) .scrub-marker-dot { width: 14px; height: 14px; }
+.scrub-marker-count { font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; color: #fff; line-height: 1; }
+.scrub-marker:hover .scrub-marker-dot, .scrub-marker:focus-visible .scrub-marker-dot { transform: scale(1.35); }
+.scrub-marker-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(20, 17, 14, 0.94);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
+  color: #f6f1e7;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 150ms ease-out, transform 150ms var(--ease-out-soft);
+  pointer-events: none;
+}
+.scrub-marker.is-start .scrub-marker-tip { left: -4px; transform: translate(0, 4px); }
+.scrub-marker.is-end .scrub-marker-tip { left: auto; right: -4px; transform: translate(0, 4px); }
+.scrub-marker:hover .scrub-marker-tip, .scrub-marker:focus-visible .scrub-marker-tip { opacity: 1; transform: translate(-50%, 0); }
+.scrub-marker.is-start:hover .scrub-marker-tip, .scrub-marker.is-start:focus-visible .scrub-marker-tip,
+.scrub-marker.is-end:hover .scrub-marker-tip, .scrub-marker.is-end:focus-visible .scrub-marker-tip { transform: translate(0, 0); }
+
+/* Note highlighted from a timeline marker */
+.note-card.is-flash { animation: note-flash 1.4s ease-out; }
+@keyframes note-flash {
+  0%, 30% { box-shadow: 0 0 0 2px var(--book); }
+  100% { box-shadow: 0 0 0 2px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-controls, .scrub-thumb, .scrub-marker-tip, .player-big, .player-volume { transition: none; animation: none; }
+  .note-card.is-flash { animation: none; outline: 2px solid var(--book); }
+}
+.shelf-progress { transition: width 600ms var(--ease-out-soft); }
+
+}

@@ -11,6 +11,7 @@ const bookSchema = new Schema(
     coverUrl: String,
     videoUrl: { type: String, required: true },
     accent: { type: String, default: "#B4532A" },
+    accentLight: { type: String, default: "#E07A4C" },
     order: { type: Number, default: 0 },
   },
   { timestamps: true, versionKey: false },
@@ -56,6 +57,8 @@ const playbackSchema = new Schema(
     bookId: { type: String, ref: "Book", required: true },
     positionSec: { type: Number, min: 0, required: true },
     durationSec: { type: Number, min: 0 },
+    furthestSec: { type: Number, min: 0 },
+    completed: { type: Boolean },
   },
   { timestamps: { createdAt: false, updatedAt: true }, versionKey: false },
 );
@@ -108,5 +111,6 @@ export type BookDocument = {
   coverUrl?: string | null;
   videoUrl: string;
   accent?: string | null;
+  accentLight?: string | null;
   order?: number | null;
 };

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300" role="img" aria-label="Klara and the Sun by Kazuo Ishiguro — Reading Room cover">
+  <defs><linearGradient id="spine" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0.22"/><stop offset="0.18" stop-color="#000" stop-opacity="0.22"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <rect width="200" height="300" fill="#7A5313"/>
+  <circle cx="100" cy="176" r="88" fill="#F3E9D6" fill-opacity="0.06"/>
+  <circle cx="100" cy="176" r="62" fill="#F3E9D6" fill-opacity="0.1"/>
+  <circle cx="100" cy="176" r="36" fill="#F0C46A"/>
+  <rect y="176" width="200" height="124" fill="#7A5313"/>
+  <path d="M18 176H182" stroke="#F3E9D6" stroke-opacity="0.55"/>
+  <rect width="11" height="300" fill="url(#spine)"/>
+  <text x="17" y="26" font-family="Inter, system-ui, sans-serif" font-size="8.5" letter-spacing="1.5" fill="#F3E9D6" fill-opacity="0.82">KAZUO ISHIGURO</text>
+  <text font-family="Fraunces, Georgia, serif" font-size="22" fill="#F6EEDD"><tspan x="17" y="252">Klara and</tspan><tspan x="17" y="275">the Sun</tspan></text>
+</svg>

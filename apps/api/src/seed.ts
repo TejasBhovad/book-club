@@ -12,6 +12,7 @@ type SeedBook = {
   blurb: string;
   coverUrl: string;
   accent: string;
+  accentLight: string;
   order: number;
 };
 
@@ -22,8 +23,9 @@ const books: SeedBook[] = [
     author: "Andy Weir",
     category: "fiction",
     blurb: "A lone astronaut wakes up far from home with the fate of Earth riding on what he can remember.",
-    coverUrl: "https://covers.openlibrary.org/b/isbn/9780593135204-L.jpg",
-    accent: "#B4532A",
+    coverUrl: "/covers/project-hail-mary.svg",
+    accent: "#1E3A50",
+    accentLight: "#8DB8D6",
     order: 1,
   },
   {
@@ -32,8 +34,9 @@ const books: SeedBook[] = [
     author: "Matt Haig",
     category: "fiction",
     blurb: "Between life and death, a library of unread lives offers a chance to try another path.",
-    coverUrl: "https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg",
+    coverUrl: "/covers/the-midnight-library.svg",
     accent: "#3F5E8C",
+    accentLight: "#A9C1E3",
     order: 2,
   },
   {
@@ -42,8 +45,9 @@ const books: SeedBook[] = [
     author: "Kazuo Ishiguro",
     category: "fiction",
     blurb: "An Artificial Friend watches the family she hopes to join, and the sun she believes can heal them.",
-    coverUrl: "https://covers.openlibrary.org/b/isbn/9780593318171-L.jpg",
-    accent: "#7A4E7A",
+    coverUrl: "/covers/klara-and-the-sun.svg",
+    accent: "#7A5313",
+    accentLight: "#E2B868",
     order: 3,
   },
   {
@@ -52,8 +56,9 @@ const books: SeedBook[] = [
     author: "James Clear",
     category: "nonfiction",
     blurb: "Small habits compound. Clear lays out cues, cravings, and the systems that make change stick.",
-    coverUrl: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
-    accent: "#4E7A55",
+    coverUrl: "/covers/atomic-habits.svg",
+    accent: "#7E3426",
+    accentLight: "#E09A84",
     order: 4,
   },
   {
@@ -62,8 +67,9 @@ const books: SeedBook[] = [
     author: "Yuval Noah Harari",
     category: "nonfiction",
     blurb: "A brief history of how Homo sapiens went from one animal among many to the species that remade the planet.",
-    coverUrl: "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
-    accent: "#8A5A2A",
+    coverUrl: "/covers/sapiens.svg",
+    accent: "#5C4033",
+    accentLight: "#D7B49A",
     order: 5,
   },
 ];

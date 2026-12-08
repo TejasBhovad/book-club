@@ -25,12 +25,39 @@ describe("playback and request errors", () => {
     expect(book.body.playback.positionSec).toBe(91);
     expect(book.body.noteCount).toBe(0);
 
+    const beacon = await request(app)
+      .post("/api/books/the-midnight-library/playback/beacon")
+      .set("Content-Type", "text/plain")
+      .send(JSON.stringify({ positionSec: 12 }));
+    expect(beacon.status).toBe(200);
+    expect(beacon.body.positionSec).toBe(12);
+
     const negative = await request(app)
       .put("/api/books/the-midnight-library/playback")
       .send({ positionSec: -3 });
     expect(negative.status).toBe(400);
     expect(negative.body.error.code).toBe("VALIDATION_ERROR");
     expect(negative.body.error.field).toBe("positionSec");
+  });
+
+  it("tracks the furthest point and keeps a finished book finished", async () => {
+    const path = "/api/books/sapiens/playback";
+    const first = await request(app).put(path).send({ positionSec: 3, durationSec: 5 });
+    expect(first.body.furthestSec).toBe(3);
+    expect(first.body.completed).toBe(false);
+
+    const ended = await request(app).put(path).send({ positionSec: 5, durationSec: 5, ended: true });
+    expect(ended.body.completed).toBe(true);
+    expect(ended.body.furthestSec).toBe(5);
+
+    const rewound = await request(app).put(path).send({ positionSec: 1, durationSec: 5 });
+    expect(rewound.body.positionSec).toBe(1);
+    expect(rewound.body.furthestSec).toBe(5);
+    expect(rewound.body.completed).toBe(true);
+
+    const list = await request(app).get("/api/books");
+    const sapiens = list.body.books.find((book: { id: string }) => book.id === "sapiens");
+    expect(sapiens.playback).toMatchObject({ positionSec: 1, furthestSec: 5, completed: true });
   });
 
   it("rejects malformed JSON", async () => {

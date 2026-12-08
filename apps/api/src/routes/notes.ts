@@ -1,7 +1,8 @@
 import { isValidObjectId } from "mongoose";
 import type { RequestHandler } from "express";
-import type { CreateNoteInput, ListNotesQuery, UpdateNoteInput } from "@bookclub/shared";
+import { noteResponseSchema, notesListSchema, type CreateNoteInput, type ListNotesQuery, type UpdateNoteInput } from "@bookclub/shared";
 import { AppError } from "../errors.js";
+import { sendParsed } from "../http.js";
 import { Note } from "../models/index.js";
 import { toNote } from "../serializers.js";
 
@@ -19,7 +20,7 @@ export const listNotes: RequestHandler = async (req, res) => {
     return b.createdAt.getTime() - a.createdAt.getTime();
   });
 
-  res.json({ notes: notes.map(toNote) });
+  sendParsed(res, 200, notesListSchema, { notes: notes.map(toNote) });
 };
 
 export const createNote: RequestHandler = async (req, res) => {
@@ -30,7 +31,7 @@ export const createNote: RequestHandler = async (req, res) => {
     body: input.body,
     timestampSec: input.timestampSec,
   });
-  res.status(201).json(toNote(note));
+  sendParsed(res, 201, noteResponseSchema, toNote(note));
 };
 
 export const updateNote: RequestHandler = async (req, res) => {
@@ -39,7 +40,7 @@ export const updateNote: RequestHandler = async (req, res) => {
   if (input.body !== undefined) note.body = input.body;
   if (input.timestampSec !== undefined) note.timestampSec = input.timestampSec;
   await note.save();
-  res.json(toNote(note));
+  sendParsed(res, 200, noteResponseSchema, toNote(note));
 };
 
 export const deleteNote: RequestHandler = async (req, res) => {
